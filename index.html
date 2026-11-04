@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subhrajit Pramanick — Frontend × AI Engineer</title>
+  <meta name="description" content="Subhrajit Pramanick — Frontend & Gen-AI engineer building RAG pipelines, multi-agent systems and interfaces that feel expensive." />
+  <meta property="og:title" content="Subhrajit Pramanick — Frontend × AI Engineer" />
+  <meta property="og:description" content="Interfaces that feel expensive. Intelligence that actually ships." />
+  <meta property="og:image" content="assets/wide.jpg" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='black'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e8d9b0' font-family='Georgia' font-style='italic'>sp</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- loader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__mono">sp<span>.</span></div>
+      <div class="loader__bar"><i id="loaderBar"></i></div>
+      <div class="loader__meta"><span>initialising neural interface</span><span id="loaderPct">000</span></div>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>sp<span>.</span></a>
+    <nav class="nav__links">
+      <a href="#manifesto">manifesto</a>
+      <a href="#work">work</a>
+      <a href="#stack">stack</a>
+      <a href="#ask">ask my ai</a>
+    </nav>
+    <a href="#contact" class="pill" data-magnetic data-cursor="say hi">let's talk <span class="pill__dot"></span></a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="neural" class="hero__canvas"></canvas>
+      <div class="hero__glow"></div>
+
+      <div class="hero__top reveal-up">
+        <span class="tag"><i class="live"></i> currently @ concentrix · kolkata, in</span>
+        <span class="tag mono">v4.0 — est. 2021</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span class="word">not everyone</span></span>
+        <span class="line"><span class="word">builds <em class="serif shine">intelligence</em></span></span>
+        <span class="line"><span class="word">you can <em class="serif">feel.</em></span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__sub reveal-up">
+          I'm <strong>Subhrajit Pramanick</strong> — a frontend &times; gen-ai engineer who designs
+          interfaces that feel expensive and ships the LLM systems behind them.
+        </p>
+        <div class="hero__portrait" id="portrait" data-cursor="that's me">
+          <div class="hero__portrait-inner">
+            <img src="assets/portrait.jpg" alt="Subhrajit Pramanick leaning against a black car" />
+          </div>
+          <div class="hero__portrait-ring"></div>
+          <span class="hero__badge mono">SOFTWARE® DEVELOPER</span>
+        </div>
+        <a href="#manifesto" class="scroll-cue reveal-up" data-cursor="scroll">
+          <span>scroll</span><i></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="skills">
+      <div class="marquee__track" id="marquee">
+        <span>react</span><b>✦</b><span class="serif">next.js</span><b>✦</b><span>langchain</span><b>✦</b><span class="serif">llamaindex</span><b>✦</b><span>rag</span><b>✦</b><span class="serif">multi-agent</span><b>✦</b><span>aws</span><b>✦</b><span class="serif">vector db</span><b>✦</b><span>python</span><b>✦</b><span class="serif">node.js</span><b>✦</b>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+      <p class="eyebrow mono">// 01 — the manifesto</p>
+      <p class="manifesto__text" id="manifestoText">
+        most ai products are a text box glued to an api. i build the other kind — systems that retrieve,
+        reason and respond in seconds, wrapped in interfaces so smooth people forget there's a model underneath.
+        pixels and prompts, held to the same standard.
+      </p>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers" id="numbers">
+      <p class="eyebrow mono">// 02 — receipts, not adjectives</p>
+      <div class="numbers__grid">
+        <article class="stat" data-tilt>
+          <span class="stat__label mono">rag infra cost / day</span>
+          <div class="stat__value"><span class="strike">$2000</span> → $<span data-count="40">0</span></div>
+          <p>Re-architected a large-scale RAG pipeline at Springworks. Same answers, 98% cheaper.</p>
+        </article>
+        <article class="stat" data-tilt>
+          <span class="stat__label mono">response latency</span>
+          <div class="stat__value"><span class="strike">60s+</span> → <span data-count="12">0</span>s</div>
+          <p>Agentic retrieval + pipeline surgery at Chat Aid took answers from a coffee break to a blink.</p>
+        </article>
+        <article class="stat" data-tilt>
+          <span class="stat__label mono">years shipping</span>
+          <div class="stat__value"><span data-count="5">0</span>+</div>
+          <p>From React components at LeadSquared to leading multi-agent systems at Concentrix.</p>
+        </article>
+        <article class="stat" data-tilt>
+          <span class="stat__label mono">open-source</span>
+          <div class="stat__value"><span data-count="3">0</span> repos</div>
+          <p>Contributor to LlamaIndex, Portkey and Truto — the tools other AI engineers build on.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORK (horizontal) -->
+    <section class="work" id="work">
+      <div class="work__pin">
+        <div class="work__head">
+          <p class="eyebrow mono">// 03 — the journey</p>
+          <h2 class="h2">five teams.<br /><em class="serif">one obsession.</em></h2>
+        </div>
+        <div class="work__track" id="workTrack">
+          <article class="job" data-cursor="drag on">
+            <div class="job__top"><span class="mono">09/2025 — now</span><span class="job__idx serif">01</span></div>
+            <h3>Concentrix</h3>
+            <p class="job__role">Software Engineer II</p>
+            <ul>
+              <li>AI onboarding automation for ICICI Bank — invoice PDFs in, trading-portal onboarding out.</li>
+              <li>Enterprise LLM chatbot for concentrix.com on policies, org knowledge & achievements.</li>
+              <li>Sole developer of the MCI AI initiative: a multi-agent system living inside Microsoft Teams.</li>
+            </ul>
+            <div class="chips"><i>multi-agent</i><i>document ai</i><i>ms teams</i></div>
+          </article>
+          <article class="job" data-cursor="drag on">
+            <div class="job__top"><span class="mono">01/2025 — 09/2025</span><span class="job__idx serif">02</span></div>
+            <h3>Chat Aid</h3>
+            <p class="job__role">Software Development & Support (contract)</p>
+            <ul>
+              <li>Owned Gen-AI workflows in Python end-to-end, built for scale.</li>
+              <li>Designed a full agentic RAG pipeline for sharper retrieval and reliable answers.</li>
+              <li>Cut response time from 60s+ to under 12s.</li>
+            </ul>
+            <div class="chips"><i>agentic rag</i><i>python</i><i>perf</i></div>
+          </article>
+          <article class="job" data-cursor="drag on">
+            <div class="job__top"><span class="mono">10/2022 — 12/2024</span><span class="job__idx serif">03</span></div>
+            <h3>Springworks</h3>
+            <p class="job__role">Software Development Engineer I</p>
+            <ul>
+              <li>Took RAG ops cost from $2000/day to $40/day.</li>
+              <li>Built LLM chatbots on LangChain + LlamaIndex with complex retrieval.</li>
+              <li>Led developers & interns; architected modular full-stack frameworks.</li>
+            </ul>
+            <div class="chips"><i>langchain</i><i>llamaindex</i><i>leadership</i></div>
+          </article>
+          <article class="job" data-cursor="drag on">
+            <div class="job__top"><span class="mono">07/2022 — 09/2022</span><span class="job__idx serif">04</span></div>
+            <h3>Neetables</h3>
+            <p class="job__role">Software Developer 2</p>
+            <ul>
+              <li>Led the frontend team for Phox Health on React & Next.js.</li>
+              <li>Delivered scalable, high-quality UI with cross-functional teams.</li>
+            </ul>
+            <div class="chips"><i>next.js</i><i>team lead</i></div>
+          </article>
+          <article class="job" data-cursor="drag on">
+            <div class="job__top"><span class="mono">07/2021 — 07/2022</span><span class="job__idx serif">05</span></div>
+            <h3>LeadSquared</h3>
+            <p class="job__role">Software Engineering Intern</p>
+            <ul>
+              <li>Feature-rich React apps with SCSS, Storybook, GraphQL & Apollo.</li>
+              <li>Frontend for ACE, held to strict engineering practices.</li>
+            </ul>
+            <div class="chips"><i>react</i><i>graphql</i><i>storybook</i></div>
+          </article>
+          <article class="job job--end">
+            <p class="serif">and the next chapter could be <em>yours.</em></p>
+            <a href="#contact" class="pill pill--light" data-magnetic>start it →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK cards -->
+    <section class="stack" id="stack">
+      <p class="eyebrow mono">// 04 — the arsenal</p>
+      <h2 class="h2">members-only <em class="serif">stack.</em></h2>
+      <div class="stack__grid">
+        <div class="card card--gold" data-tilt>
+          <div class="card__shine"></div>
+          <div class="card__chip"></div>
+          <span class="card__kind mono">tier i · frontend</span>
+          <h3>React · Next.js<br />JavaScript · CSS</h3>
+          <div class="card__num mono">4021 &nbsp;REAC &nbsp;TNXT &nbsp;2021</div>
+          <div class="card__foot"><span>SUBHRAJIT P.</span><span class="mono">∞/∞</span></div>
+        </div>
+        <div class="card card--onyx" data-tilt>
+          <div class="card__shine"></div>
+          <div class="card__chip"></div>
+          <span class="card__kind mono">tier ii · gen-ai</span>
+          <h3>RAG · LLMs · Agents<br />LangChain · LlamaIndex</h3>
+          <div class="card__num mono">7777 &nbsp;RAG0 &nbsp;LLM1 &nbsp;AGNT</div>
+          <div class="card__foot"><span>SUBHRAJIT P.</span><span class="mono">rerank</span></div>
+        </div>
+        <div class="card card--steel" data-tilt>
+          <div class="card__shine"></div>
+          <div class="card__chip"></div>
+          <span class="card__kind mono">tier iii · backend & cloud</span>
+          <h3>Python · Node.js<br />AWS · MongoDB · Vector DB</h3>
+          <div class="card__num mono">0909 &nbsp;AWS0 &nbsp;PY3N &nbsp;NODE</div>
+          <div class="card__foot"><span>SUBHRAJIT P.</span><span class="mono">scale</span></div>
+        </div>
+      </div>
+      <div class="oss">
+        <span class="mono">open source →</span>
+        <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener" data-cursor="visit">LlamaIndex</a>
+        <a href="https://github.com/Portkey-AI" target="_blank" rel="noopener" data-cursor="visit">Portkey</a>
+        <a href="https://github.com/trutohq" target="_blank" rel="noopener" data-cursor="visit">Truto</a>
+      </div>
+    </section>
+
+    <!-- ASK MY AI -->
+    <section class="ask" id="ask">
+      <div class="ask__copy">
+        <p class="eyebrow mono">// 05 — skip the résumé</p>
+        <h2 class="h2">ask my <em class="serif shine">twin.</em></h2>
+        <p class="muted">A tiny on-device assistant trained on exactly one subject: me. No API calls, no tracking — just retrieval over my career, rendered token by token.</p>
+        <div class="ask__suggest" id="suggest">
+          <button>what do you do?</button>
+          <button>biggest win?</button>
+          <button>experience with rag?</button>
+          <button>frontend skills?</button>
+          <button>are you open to work?</button>
+        </div>
+      </div>
+      <div class="term" data-cursor="type">
+        <div class="term__bar">
+          <span></span><span></span><span></span>
+          <p class="mono">subhrajit.ai — retrieval mode</p>
+        </div>
+        <div class="term__body" id="termBody">
+          <div class="msg msg--ai"><b class="mono">sp.ai</b><p>hey 👋 i'm subhrajit's digital twin. ask me anything about his work, stack or wins.</p></div>
+        </div>
+        <form class="term__input" id="termForm" autocomplete="off">
+          <span class="mono">›</span>
+          <input id="termInput" type="text" placeholder="ask about rag, react, experience…" aria-label="Ask a question" />
+          <button type="submit" aria-label="Send">↵</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- EDUCATION strip -->
+    <section class="edu">
+      <div class="edu__row"><span class="mono">2018 — 2022</span><h4>Lovely Professional University</h4><p>B.Tech, Computer Science (Hons.)</p></div>
+      <div class="edu__row"><span class="mono">2016 — 2018</span><h4>Kalyani Public School</h4><p>Higher Secondary</p></div>
+      <div class="edu__row"><span class="mono">2005 — 2016</span><h4>Army Public School, Barrackpore</h4><p>Secondary</p></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="eyebrow mono">// 06 — the invite</p>
+      <h2 class="contact__title">
+        <span class="line"><span class="word">let's build</span></span>
+        <span class="line"><span class="word">something <em class="serif shine">unreasonable.</em></span></span>
+      </h2>
+      <a class="big-btn" href="mailto:subhrajit2564@gmail.com" data-magnetic data-cursor="email">
+        <span>subhrajit2564@gmail.com</span>
+        <i>↗</i>
+      </a>
+      <div class="contact__links">
+        <a href="https://github.com/subhrajit2564" target="_blank" rel="noopener" data-magnetic>github</a>
+        <a href="mailto:subhrajit2564@gmail.com" data-magnetic>email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="mono">© <span id="yr"></span> subhrajit pramanick</span>
+    <span class="serif">crafted for the ones who notice.</span>
+    <span class="mono">kolkata · 22.76°N 88.37°E</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
