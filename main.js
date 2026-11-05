@@ -183,6 +183,126 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); const q = input.value; input.value = ""; ask(q); });
   $$("#suggest button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
 
+  /* ---------------- résumé dossier: press & hold ---------------- */
+  (function dossier() {
+    const stage = $("#dossierStage"), btn = $("#charge"), label = $("#chargeLabel");
+    if (!stage) return;
+    const HOLD = 1100, DECAY = 450;
+    const IDLE = "press & hold the seal";
+    let p = 0, holding = false, done = false, last = 0, raf = 0, bypass = false, nudgeT;
+    const setP = () => stage.style.setProperty("--p", p.toFixed(3));
+    const say = (t) => (label.textContent = t);
+
+    function frame(t) {
+      const dt = last ? Math.min(t - last, 50) : 16; last = t;
+      p = holding ? Math.min(1, p + dt / HOLD) : Math.max(0, p - dt / DECAY);
+      setP();
+      if (holding) say(p < 0.35 ? "keep holding…" : p < 0.75 ? "extracting file…" : "almost there…");
+      if (p >= 1 && !done) return fire();
+      if (holding || p > 0) raf = requestAnimationFrame(frame);
+      else { raf = 0; last = 0; }
+    }
+    function start(e) {
+      if (done || e.button > 0) return;
+      e.preventDefault();
+      holding = true;
+      stage.classList.add("is-charging");
+      if (navigator.vibrate) navigator.vibrate(15);
+      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    }
+    function stop() {
+      if (!holding) return;
+      holding = false;
+      stage.classList.remove("is-charging");
+      if (!done) say(p > 0.12 ? "so close — hold a bit longer" : IDLE);
+    }
+    function nudge() {
+      say("hold it, don't tap it ✦");
+      label.classList.remove("is-nudge"); void label.offsetWidth; label.classList.add("is-nudge");
+      clearTimeout(nudgeT); nudgeT = setTimeout(() => !holding && !done && say(IDLE), 2200);
+    }
+    function burst() {
+      if (reduce) return;
+      const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      const cx = br.left - sr.left + br.width / 2, cy = br.top - sr.top + br.height / 2;
+      const shock = document.createElement("i");
+      shock.className = "shock";
+      shock.style.left = cx - 75 + "px"; shock.style.top = cy - 75 + "px";
+      stage.appendChild(shock);
+      shock.animate([{ transform: "scale(.5)", opacity: 1 }, { transform: "scale(4.5)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => shock.remove();
+      const colors = ["#c6ff3d", "#e8d9b0", "#fff6dc", "#b89a5c"];
+      for (let i = 0; i < 36; i++) {
+        const s = document.createElement("i");
+        s.className = "spark";
+        s.style.left = cx - 4 + "px"; s.style.top = cy - 4 + "px";
+        s.style.background = colors[i % colors.length];
+        if (i % 3 === 0) s.style.borderRadius = "50%";
+        stage.appendChild(s);
+        const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+        const x = Math.cos(a) * d, y = Math.sin(a) * d - 60;
+        s.animate([
+          { transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 },
+          { transform: `translate(${x}px,${y}px) rotate(${Math.random() * 720}deg) scale(${0.4 + Math.random()})`, opacity: 1, offset: 0.7 },
+          { transform: `translate(${x * 1.1}px,${y + 120}px) rotate(${Math.random() * 900}deg) scale(0)`, opacity: 0 },
+        ], { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => s.remove();
+      }
+    }
+    function fire() {
+      done = true; holding = false; p = 1; setP();
+      cancelAnimationFrame(raf); raf = 0; last = 0;
+      stage.classList.remove("is-charging");
+      stage.classList.add("is-fired");
+      say("it's yours ✦ check your downloads");
+      if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
+      burst();
+      setTimeout(() => { bypass = true; btn.click(); }, 420);
+      setTimeout(() => {
+        stage.classList.remove("is-fired");
+        p = 0; setP(); done = false;
+        say("want another copy? hold again");
+      }, 3400);
+    }
+
+    btn.addEventListener("pointerdown", start);
+    addEventListener("pointerup", stop);
+    addEventListener("pointercancel", stop);
+    btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    btn.addEventListener("dragstart", (e) => e.preventDefault());
+    btn.addEventListener("click", (e) => {
+      if (bypass) { bypass = false; return; }   // programmatic click → real download
+      e.preventDefault();
+      if (done) return;
+      if (e.detail === 0) fire();               // keyboard (Enter) → skip the hold
+      else if (p < 0.05) nudge();               // quick tap → teach the gesture
+    });
+
+    // folder follows the pointer
+    if (fine) {
+      stage.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty("--ry", `${px * 18}deg`);
+        stage.style.setProperty("--rx", `${-py * 14}deg`);
+      });
+      stage.addEventListener("pointerleave", () => { stage.style.setProperty("--ry", "0deg"); stage.style.setProperty("--rx", "0deg"); });
+    }
+  })();
+
+  /* ---------------- floating résumé orb ---------------- */
+  (function orb() {
+    const o = $("#orb");
+    if (!o) return;
+    const blockers = new Set();
+    const update = () => o.classList.toggle("is-on", scrollY > innerHeight * 0.9 && blockers.size === 0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? blockers.add(en.target) : blockers.delete(en.target)));
+      update();
+    }, { threshold: 0.15 });
+    ["#resume", "#contact"].forEach((s) => $(s) && io.observe($(s)));
+    addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+
   /* ---------------- no-gsap fallback ---------------- */
   const loader = $("#loader");
   if (!hasGsap || reduce) {
@@ -299,6 +419,11 @@
     scrollTrigger: { trigger: ".stack__grid", start: "top 80%" },
   });
   gsap.from(".oss a", { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".oss", start: "top 90%" } });
+
+  // dossier
+  gsap.from(".folder-wrap", { y: 220, rotateZ: 14, opacity: 0, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".dossier", start: "top 70%" } });
+  gsap.from(".charge svg, .charge__core", { scale: 0, rotate: -180, duration: 1.2, delay: 0.5, stagger: 0.1, ease: "back.out(1.8)", scrollTrigger: { trigger: ".dossier", start: "top 70%" } });
+  gsap.from(".dossier__meta div", { y: 24, opacity: 0, stagger: 0.07, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".dossier__meta", start: "top 90%" } });
 
   // terminal
   gsap.from(".term", { y: 100, rotateX: 20, opacity: 0, duration: 1.4, ease: "expo.out", transformPerspective: 1200, scrollTrigger: { trigger: ".ask", start: "top 70%" } });

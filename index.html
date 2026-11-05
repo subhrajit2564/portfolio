@@ -226,10 +226,62 @@
       </div>
     </section>
 
+    <!-- DOSSIER / RESUME -->
+    <section class="dossier" id="resume">
+      <div class="dossier__copy">
+        <p class="eyebrow mono">// 05 — the dossier</p>
+        <h2 class="h2">take me<br /><em class="serif shine">home.</em></h2>
+        <p class="muted">Two pages. Five years. Zero filler. Everything on this site, compressed into a PDF your ATS will actually like.</p>
+        <dl class="dossier__meta mono">
+          <div><dt>format</dt><dd>pdf · 2 pages</dd></div>
+          <div><dt>size</dt><dd>76 kb</dd></div>
+          <div><dt>read time</dt><dd>~90 sec</dd></div>
+          <div><dt>clearance</dt><dd class="ok">recruiters ✓</dd></div>
+        </dl>
+      </div>
+
+      <div class="dossier__stage" id="dossierStage">
+        <div class="dossier__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="folder-wrap"><div class="folder" aria-hidden="true">
+          <div class="folder__back"><span class="folder__tab mono">sp-2021-∞</span></div>
+          <div class="paper">
+            <div class="paper__head">
+              <b>Subhrajit Pramanick</b>
+              <span>Full Stack Developer (Gen-AI)</span>
+            </div>
+            <div class="paper__sec"><em>experience</em>
+              <p><b>Concentrix</b> — multi-agent AI, ICICI automation</p>
+              <p><b>Chat Aid</b> — agentic RAG, 60s → 12s</p>
+              <p><b>Springworks</b> — RAG cost $2000 → $40/day</p>
+              <p><b>Neetables · LeadSquared</b> — React, Next.js</p>
+            </div>
+            <div class="paper__sec"><em>skills</em><i></i><i></i><i class="s"></i></div>
+            <div class="paper__sec"><em>open source</em><p>LlamaIndex · Portkey · Truto</p></div>
+          </div>
+          <div class="folder__front">
+            <span class="mono">confidential · personnel file</span>
+            <b class="serif">Subhrajit P.</b>
+            <span class="folder__stamp mono">hire<br />ready</span>
+          </div>
+        </div></div>
+
+        <a class="charge" id="charge" href="/Subhrajit_Pramanick.pdf" download="Subhrajit_Pramanick_Resume.pdf" data-cursor="press & hold" aria-label="Download résumé (PDF)">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="chargeCircle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
+            <text><textPath href="#chargeCircle">download résumé ✦ download résumé ✦ </textPath></text>
+            <circle class="charge__track" cx="60" cy="60" r="57" />
+            <circle class="charge__fill" cx="60" cy="60" r="57" pathLength="1" />
+          </svg>
+          <span class="charge__core"><i>↓</i></span>
+        </a>
+        <p class="charge__label mono" id="chargeLabel" aria-live="polite">press &amp; hold the seal</p>
+      </div>
+    </section>
+
     <!-- ASK MY AI -->
     <section class="ask" id="ask">
       <div class="ask__copy">
-        <p class="eyebrow mono">// 05 — skip the résumé</p>
+        <p class="eyebrow mono">// 06 — or skip the résumé</p>
         <h2 class="h2">ask my <em class="serif shine">twin.</em></h2>
         <p class="muted">A tiny on-device assistant trained on exactly one subject: me. No API calls, no tracking — just retrieval over my career, rendered token by token.</p>
         <div class="ask__suggest" id="suggest">
@@ -265,7 +317,7 @@
 
     <!-- CONTACT -->
     <section class="contact" id="contact">
-      <p class="eyebrow mono">// 06 — the invite</p>
+      <p class="eyebrow mono">// 07 — the invite</p>
       <h2 class="contact__title">
         <span class="line"><span class="word">let's build</span></span>
         <span class="line"><span class="word">something <em class="serif shine">unreasonable.</em></span></span>
@@ -277,9 +329,19 @@
       <div class="contact__links">
         <a href="https://github.com/subhrajit2564" target="_blank" rel="noopener" data-magnetic>github</a>
         <a href="mailto:subhrajit2564@gmail.com" data-magnetic>email</a>
+        <a href="/Subhrajit_Pramanick.pdf" download="Subhrajit_Pramanick_Resume.pdf" data-magnetic data-cursor="download">resume ↓</a>
       </div>
     </section>
   </main>
+
+
+  <a class="orb" id="orb" href="/Subhrajit_Pramanick.pdf" download="Subhrajit_Pramanick_Resume.pdf" data-cursor="grab it" aria-label="Download résumé (PDF)">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="orbCircle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+      <text><textPath href="#orbCircle">résumé ✦ résumé ✦ résumé ✦ </textPath></text>
+    </svg>
+    <i>↓</i>
+  </a>
 
   <footer class="foot">
     <span class="mono">© <span id="yr"></span> subhrajit pramanick</span>
