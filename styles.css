@@ -151,7 +151,7 @@ img { display: block; max-width: 100%; }
 .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .word { display: inline-block; will-change: transform; }
 
-.hero__bottom { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: end; }
+.hero__bottom { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: end; }
 .hero__sub { max-width: 440px; font-size: clamp(16px, 1.4vw, 19px); color: #bdbab3; }
 .hero__sub strong { color: var(--ink); font-weight: 600; }
 .hero__portrait {
@@ -174,6 +174,39 @@ img { display: block; max-width: 100%; }
   background: var(--gold); color: #000; font-size: 11px; font-weight: 500; text-transform: none;
   transform: rotate(-8deg); box-shadow: 0 10px 40px rgba(232, 217, 176, 0.25);
 }
+.hero__cv {
+  justify-self: start; margin-left: clamp(0px, 5vw, 96px); align-self: end; position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 16px; padding: 8px 28px 8px 8px; border-radius: 999px;
+  background: rgba(12, 11, 9, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 217, 176, 0.28);
+  box-shadow: 0 0 0 0 rgba(232, 217, 176, 0.3), 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: cvGlow 3.2s ease-in-out infinite;
+  transition: border-color 0.4s, color 0.4s;
+}
+@keyframes cvGlow { 50% { box-shadow: 0 0 0 8px rgba(232, 217, 176, 0), 0 0 50px rgba(232, 217, 176, 0.18); } }
+.hero__cv::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0;
+  background: linear-gradient(100deg, var(--gold-2), #fff6dc 45%, var(--gold));
+  transform: translateX(-101%); transition: transform 0.7s var(--ease);
+}
+.hero__cv:hover { border-color: var(--gold); color: #000; }
+.hero__cv:hover::before { transform: translateX(0); }
+.hero__cv:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+.hero__cv-seal { position: relative; z-index: 1; width: 76px; height: 76px; display: grid; place-items: center; flex-shrink: 0; }
+.hero__cv-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 10s linear infinite; }
+.hero__cv-seal text { fill: var(--gold); font-family: var(--mono); font-size: 8.4px; letter-spacing: 0.1em; text-transform: uppercase; transition: fill 0.4s; }
+.hero__cv:hover .hero__cv-seal svg { animation-duration: 2.5s; }
+.hero__cv:hover .hero__cv-seal text { fill: #000; }
+.hero__cv-seal i {
+  font-style: normal; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff6dc, var(--gold) 45%, var(--gold-2));
+  color: #000; font-weight: 800; font-size: 17px; transition: background 0.4s, color 0.4s, transform 0.5s var(--ease);
+}
+.hero__cv:hover .hero__cv-seal i { background: #000; color: var(--acid); transform: translateY(3px); }
+.hero__cv-text { position: relative; z-index: 1; display: grid; gap: 2px; text-align: left; }
+.hero__cv-text b { font-size: clamp(26px, 2.2vw, 34px); line-height: 1; color: var(--ink); transition: color 0.4s; }
+.hero__cv-text small { color: var(--muted); font-size: 11px; transition: color 0.4s; }
+.hero__cv:hover .hero__cv-text b, .hero__cv:hover .hero__cv-text small { color: #000; }
 .scroll-cue { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; grid-column: 3; }
 .scroll-cue i { width: 1px; height: 48px; background: linear-gradient(var(--gold), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
@@ -181,6 +214,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .hero__title { margin-top: 4vh; }
   .hero__bottom { grid-template-columns: 1fr; }
+  .hero__cv { margin-left: 0; }
   .hero__portrait { position: relative; right: auto; bottom: auto; justify-self: end; width: min(62vw, 280px); margin-top: 8px; }
   .hero__badge { left: -24px; }
   .scroll-cue { display: none; }
