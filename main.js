@@ -123,21 +123,22 @@
 
   /* ---------------- ask my ai ---------------- */
   const KB = [
-    { k: ["who", "what do you do", "about", "yourself", "intro", "do you do", "role"], a: "I'm Subhrajit — a frontend × gen-ai engineer, currently Software Engineer II at Concentrix in Kolkata. I build LLM systems (RAG, multi-agent, document AI) and the polished React/Next.js interfaces people actually use them through." },
+    { k: ["who", "what do you do", "about", "yourself", "intro", "do you do", "role"], a: "I'm Subhrajit — a full stack developer focused on agentic AI and architecture, currently Software Engineer II at Concentrix in Kolkata. I architect multi-agent systems, agentic RAG and document AI, and build every layer they run on: Python/Node.js services, AWS, and the React/Next.js apps on top." },
     { k: ["win", "proud", "best", "impact", "achievement", "biggest"], a: "Two favourites: cutting a large-scale RAG pipeline's cost from $2000/day to $40/day at Springworks, and dropping response latency from 60s+ to under 12s at Chat Aid with an agentic retrieval rewrite." },
     { k: ["rag", "retrieval", "vector", "embedding", "rerank", "llamaindex", "langchain"], a: "RAG is home turf. I've built agentic RAG pipelines with LangChain & LlamaIndex, vector DBs, rerankers and query-routing — tuned for accuracy, latency and cost. I've also contributed to LlamaIndex itself." },
     { k: ["agent", "multi", "teams", "mci", "assistant"], a: "At Concentrix I'm the sole developer on the MCI AI initiative — a multi-agent system that lives inside Microsoft Teams, with agents coordinating to answer and act on behalf of users." },
-    { k: ["frontend", "react", "next", "ui", "css", "javascript", "design"], a: "Frontend is where I started — React, Next.js, JavaScript, SCSS, Storybook, GraphQL/Apollo. I led the frontend team for Phox Health at Neetables and care a lot about motion, performance and feel (this site is the proof)." },
-    { k: ["backend", "python", "node", "aws", "cloud", "mongo"], a: "Backend-wise: Python for AI services, Node.js for APIs, AWS for infra, MongoDB and vector DBs for storage. I've owned the full stack from prompt to pixel." },
+    { k: ["architect", "system design", "design", "scale", "how do you build", "approach"], a: "I start from the system, not the model: where state lives, which agent owns which decision, what gets retrieved vs. reasoned, and what each call costs. That thinking is how a RAG pipeline went from $2000/day to $40/day at Springworks and how Chat Aid answers dropped from 60s+ to under 12s." },
+    { k: ["frontend", "react", "next", "ui", "css", "javascript"], a: "I started on the frontend (React, Next.js, GraphQL/Apollo at LeadSquared and Neetables), so I can take a system all the way to the screen. These days that layer is one part of the stack I own, not the whole job." },
+    { k: ["backend", "python", "node", "aws", "cloud", "mongo"], a: "Backend-wise: Python for AI services, Node.js for APIs, AWS for infra, MongoDB and vector DBs for storage. I design the services and data layer that agents depend on, and own the stack end to end." },
     { k: ["icici", "bank", "pdf", "invoice", "onboarding", "document"], a: "For ICICI Bank I spearheaded an AI onboarding automation: it extracts customer data from invoice PDFs and populates the onboarding flow inside the trading-portal UI automatically." },
     { k: ["chatbot", "concentrix", "website"], a: "I designed and built an enterprise LLM chatbot for the Concentrix website — context-aware answers about policies, organizational knowledge and achievements." },
-    { k: ["experience", "years", "career", "journey", "companies", "worked"], a: "5+ years: LeadSquared (2021, intern) → Neetables (2022) → Springworks (2022–24) → Chat Aid (2025) → Concentrix (2025–now). Frontend first, then deep into Gen-AI." },
+    { k: ["experience", "years", "career", "journey", "companies", "worked"], a: "5+ years: LeadSquared (2021, intern) → Neetables (2022) → Springworks (2022–24) → Chat Aid (2025) → Concentrix (2025–now). Product engineering first, then deep into agentic AI and architecture." },
     { k: ["open source", "oss", "github", "contribut", "portkey", "truto"], a: "I've contributed to LlamaIndex, Portkey and Truto. You can find me on GitHub as subhrajit2564." },
-    { k: ["lead", "team", "manage", "mentor"], a: "I've led developers and interns at Springworks and a frontend team at Neetables — Agile, stakeholder comms, system design reviews, the works." },
+    { k: ["lead", "team", "manage", "mentor"], a: "I've led developers and interns at Springworks and a development team at Neetables — Agile, stakeholder comms, system design reviews, the works." },
     { k: ["education", "college", "degree", "university", "study"], a: "B.Tech in Computer Science (Hons.) from Lovely Professional University, 2018–2022." },
     { k: ["hire", "open", "work", "available", "job", "freelance", "contact", "email", "reach"], a: "Always open to interesting problems. Drop a line at subhrajit2564@gmail.com — the button at the bottom of this page does exactly that." },
     { k: ["car", "photo", "gti", "virtus"], a: "Ha — yes, that's my ride in the photo. I like machines that are fast and well-engineered, on the road and in production." },
-    { k: ["hi", "hello", "hey", "yo"], a: "Hey! Ask me about RAG, agents, frontend, my biggest wins, or how to hire me." },
+    { k: ["hi", "hello", "hey", "yo"], a: "Hey! Ask me about agents, architecture, RAG, my biggest wins, or how to hire me." },
   ];
   function answer(q) {
     const s = q.toLowerCase();
